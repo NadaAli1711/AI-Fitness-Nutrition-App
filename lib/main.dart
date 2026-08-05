@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'core/utils/app_routes.dart';
 
@@ -11,13 +12,16 @@ class AiFitnessAndNutritionApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'AI Fitness And Nutrition App',
-      debugShowCheckedModeBanner: false,
-      initialRoute: AppRoutes.onBoardingScreen,
-      routes: AppRoutes.routes,
+    return ScreenUtilInit(
+      designSize: const Size(375, 812),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      child: MaterialApp(
+        title: 'AI Fitness And Nutrition App',
+        debugShowCheckedModeBanner: false,
+        initialRoute: AppRoutes.onBoardingScreen,
+        routes: AppRoutes.routes,
+      ),
     );
   }
 }
-
-
